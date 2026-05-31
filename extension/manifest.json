@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+
+  "name": "ArtsyTabs Metadata Layout",
+  "description": "See detailed views of artwork from the National Gallery of Art's collection",
+  "action": {
+    "default_icon": "icon48.png"
+  },
+  "icons": {
+      "48": "icon48.png",
+      "128": "icon128.png"
+  },
+  "version": "2.1",
+  "chrome_url_overrides" : {
+    "newtab": "new-tab.html"
+  },
+  "permissions": [
+    "alarms",
+    "downloads",
+    "storage"
+  ],
+
+  "background": {
+    "service_worker": "script/background.js"
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<!--
+  Copyright 2020 Google LLC
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+ -->
+
+<head>
+  <meta charset="utf-8"/>
+  <title>New Tab</title>
+  <link rel="preconnect" href="https://api.nga.gov" />
+  <link rel="stylesheet" type="text/css" href="./css/style.css" />
+  <link href="./fonts/dm-sans.css" rel="stylesheet">
+  <script src="./script/sheet-url.js" defer></script>
+  <script src="./script/csv.js" defer></script>
+  <script src="./script/db-manager.js" defer></script>
+  <script src="./script/utils.js" defer></script>
+  <script src="./script/artwork-metadata.js" defer></script>
+  <script src="./script/new-tab.js" defer></script>
+</head>
+
+<body>
+  <div id="display" class="artwork-layout" aria-live="polite">
+    <main class="artwork-stage" aria-label="Artwork">
+      <div id="image-loading" class="loading-state image-loading" role="status">Loading artwork...</div>
+      <img id="artwork-image" alt="" />
+    </main>
+    <aside class="metadata-panel" aria-label="Artwork details">
+      <div class="metadata-content">
+        <div id="sheet-metadata-loading" class="loading-state metadata-loading" role="status">
+          Loading artwork details...
+        </div>
+        <section id="sheet-metadata" hidden>
+          <h1 id="artwork-title"></h1>
+        </section>
+        <section id="master-metadata" hidden>
+          <section id="artist-section" class="artist-section" aria-labelledby="artist-heading">
+            <h2 id="artist-heading">Artist</h2>
+            <p id="artwork-creator" class="creator"></p>
+          </section>
+          <dl id="metadata-list"></dl>
+          <div id="master-metadata-loading" class="loading-state metadata-loading" role="status" hidden>
+            <span class="loading-spinner" aria-hidden="true"></span>
+            Loading additional info about artwork...
+          </div>
+        </section>
+      </div>
+      <nav id="action-bar" class="action-bar" aria-label="Artwork actions" hidden>
+        <button id="open-high-resolution" type="button">Open image</button>
+        <details id="download-menu" class="download-menu">
+          <summary id="download-high-resolution" role="button">Download</summary>
+          <div class="download-menu-options" role="menu" aria-label="Download options">
+            <button id="download-artwork-and-metadata" type="button" role="menuitem">
+              Download both artwork image & metadata
+            </button>
+            <button id="download-artwork-image" type="button" role="menuitem">Download only artwork image</button>
+            <button id="download-artwork-metadata" type="button" role="menuitem">
+              Download only artwork metadata
+            </button>
+          </div>
+        </details>
+      </nav>
+      <footer class="metadata-footer">
+        <p>Artwork images courtesy of NGA.gov open-access collection.</p>
+        <p class="site-credit">
+          ArtsyTabs NG - Made with
+          <svg class="heart-icon" aria-label="love" viewBox="0 0 24 24" role="img">
+            <path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2 0 3.4 1.1 4.2 2.2C11.4 6.1 12.8 5 14.8 5c3.5 0 5.5 3.6 4 6.9C16.7 16.4 12 21 12 21z" />
+          </svg>
+          by <a href="https://amberja.in/">Amber Jain</a>
+        </p>
+      </footer>
+    </aside>
+  </div>
+
+  <div id="feed-error" class="popup" style="visibility: hidden;">
+    <div class="dot-shadow popup-content">
+      <h1>Nothing to see here...</h1>
+      <div>
+        It looks like the content is missing from this extension. either try again later...<br />
+        or you could make your own new tab extension in the meantime!
+      </div>
+    </div>
+  </div>
+
+
+</body>

@@ -1,0 +1,1 @@
+Reduce the load time of the artwork image (when new tab opens) to 500ms without causing existing tests to fail. Do not resize or change dimensions of image (or edit image in any way). Figure out other ways to reduce load time.
